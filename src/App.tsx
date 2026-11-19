@@ -4,6 +4,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Services } from './components/Services';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 export function App() {
   return (
@@ -16,6 +17,7 @@ export function App() {
         <BookingForm />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

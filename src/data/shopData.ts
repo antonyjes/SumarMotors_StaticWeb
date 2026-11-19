@@ -41,6 +41,7 @@ export const SHOP_INFO = {
     { days: 'Domingo', time: 'Cerrado' },
   ],
   whatsapp: import.meta.env.VITE_WHATSAPP_NUMBER as string,
+  whatsappMessage: "¡Hola! Estoy interesado en agendar un servicio de mantenimiento para mi vehículo. ¿Podrían proporcionarme más información y disponibilidad?",
 };
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
