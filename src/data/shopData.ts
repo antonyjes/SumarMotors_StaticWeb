@@ -40,6 +40,7 @@ export const SHOP_INFO = {
     { days: 'Sábado', time: '8:00 AM – 3:00 PM' },
     { days: 'Domingo', time: 'Cerrado' },
   ],
+  whatsapp: import.meta.env.VITE_WHATSAPP_NUMBER as string,
 };
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -53,7 +54,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'synthetic-oil',
+    id: 'cambio-aceite',
     title: 'Cambio de Aceite Sintético y Filtro',
     category: 'Mantenimiento',
     description:
@@ -63,7 +64,7 @@ export const SERVICES: ServiceItem[] = [
     popular: true,
   },
   {
-    id: 'obd-diagnostics',
+    id: 'diagnostico-motor',
     title: 'Diagnóstico de Motor Computerizado',
     category: 'Diagnóstico',
     description:
@@ -73,7 +74,7 @@ export const SERVICES: ServiceItem[] = [
     popular: true,
   },
   {
-    id: 'brake-service',
+    id: 'frenos-completos',
     title: 'Pastillas, Rotores y Líquido de Frenos',
     category: 'Frenos y Neumáticos',
     description:
@@ -83,7 +84,7 @@ export const SERVICES: ServiceItem[] = [
     popular: true,
   },
   {
-    id: 'wheel-alignment',
+    id: 'alineacion-balanceo',
     title: '4-Ruedas Alineación y Balanceo de Neumáticos',
     category: 'Frenos y Neumáticos',
     description:
@@ -92,7 +93,7 @@ export const SERVICES: ServiceItem[] = [
     turnaround: '1 hr',
   },
   {
-    id: 'ac-recharge',
+    id: 'aire-acondicionado',
     title: 'Aire Acondicionado y Recarga de Refrigerante',
     category: 'Motor y Aire Acondicionado',
     description:
@@ -101,7 +102,7 @@ export const SERVICES: ServiceItem[] = [
     turnaround: '1.5 hrs',
   },
   {
-    id: 'timing-engine',
+    id: 'pintura-carroceria',
     title: 'Pintura y Reparación de Carrocería',
     category: 'Pintura y Carrocería',
     description:
@@ -144,5 +145,3 @@ export const TESTIMONIALS: TestimonialItem[] = [
     rating: 5,
   },
 ];
-
-export const WHATSAPP_NUMBER = '51951511015';
