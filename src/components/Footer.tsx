@@ -1,5 +1,6 @@
 import { SHOP_INFO } from '../data/shopData';
 import './Footer.css';
+import logoImg from '../assets/logo.png';
 
 export function Footer() {
   return (
@@ -7,9 +8,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <div className="footer-brand">
-            <span className="footer-mark" aria-hidden="true">
-              A
-            </span>
+            <img src={logoImg} alt={`${SHOP_INFO.name} logo`} className='footer-logo' />
             <span>{SHOP_INFO.name}</span>
           </div>
           <p className="footer-tagline">{SHOP_INFO.tagline}</p>

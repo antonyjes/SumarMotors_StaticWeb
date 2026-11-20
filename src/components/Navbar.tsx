@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { SHOP_INFO } from '../data/shopData';
 import './Navbar.css';
+import logoImg from '../assets/logo.png';
 
 const NAV_LINKS = [
   { label: 'Servicios', href: '#services' },
@@ -21,9 +22,7 @@ export function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#top" className="brand" aria-label={SHOP_INFO.name}>
-          <span className="brand-mark" aria-hidden="true">
-            A
-          </span>
+          <img src={logoImg} alt={`${SHOP_INFO.name} logo`} className='brand-logo' />
           <span className="brand-name">{SHOP_INFO.name}</span>
         </a>
 
