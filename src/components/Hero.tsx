@@ -1,4 +1,4 @@
-import heroImage from '../assets/workshop-hero.jpg';
+import heroImage from '../assets/workshop-hero.png';
 import { SHOP_INFO } from '../data/shopData';
 import './Hero.css';
 
