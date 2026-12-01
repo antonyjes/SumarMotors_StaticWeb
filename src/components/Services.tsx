@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   SERVICE_CATEGORIES,
-  SERVICES,
   type ServiceCategory,
   type ServiceItem,
 } from '../data/shopData';
@@ -9,6 +8,10 @@ import './Services.css';
 
 interface ServiceCardProps {
   service: ServiceItem;
+}
+
+interface ServicesProps {
+  services: ServiceItem[];
 }
 
 function ServiceCard({ service }: ServiceCardProps) {
@@ -40,13 +43,13 @@ function ServiceCard({ service }: ServiceCardProps) {
   );
 }
 
-export function Services() {
+export function Services({ services }: ServicesProps ) {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>('Todo');
 
   const filteredServices =
     activeCategory === 'Todo'
-      ? SERVICES
-      : SERVICES.filter((service) => service.category === activeCategory);
+      ? services
+      : services.filter((service) => service.category === activeCategory);
 
   return (
     <section className="section" id="services">

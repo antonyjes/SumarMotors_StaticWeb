@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { SERVICES, SHOP_INFO } from "../data/shopData";
+import { SERVICES, SHOP_INFO, type ServiceItem } from "../data/shopData";
 import "./BookingForm.css";
 
 interface BookingState {
@@ -20,13 +20,17 @@ const INITIAL_FORM: BookingState = {
   notes: "",
 };
 
-export function BookingForm() {
+interface BookingFormProps {
+  services: ServiceItem[];
+}
+
+export function BookingForm({ services }: BookingFormProps) {
   const [form, setForm] = useState<BookingState>(INITIAL_FORM);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const selectedService =
-    SERVICES.find((item) => item.id === form.serviceId) ?? SERVICES[0];
+    services.find((item) => item.id === form.serviceId) ?? services[0];
 
   const GOOGLE_SCRIPT_URL = import.meta.env.VITE_WEB_URL_SCRIPT_SHEETS;
 
