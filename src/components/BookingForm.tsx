@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { SERVICES, SHOP_INFO, type ServiceItem } from "../data/shopData";
+import { SHOP_INFO, type ServiceItem } from "../data/shopData";
 import "./BookingForm.css";
 
 interface BookingState {
@@ -15,7 +15,7 @@ const INITIAL_FORM: BookingState = {
   name: "",
   phone: "",
   vehicle: "",
-  serviceId: SERVICES[0].id,
+  serviceId: "",
   preferredDate: "",
   notes: "",
 };
@@ -50,7 +50,7 @@ export function BookingForm({ services }: BookingFormProps) {
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, serviceId: selectedService.id }),
       });
 
       setSubmitted(true);
@@ -182,12 +182,12 @@ export function BookingForm({ services }: BookingFormProps) {
                   <label htmlFor="service-select">Seleccionar servicio</label>
                   <select
                     id="service-select"
-                    value={form.serviceId}
+                    value={selectedService.id}
                     onChange={(e) =>
                       setForm({ ...form, serviceId: e.target.value })
                     }
                   >
-                    {SERVICES.map((service) => (
+                    {services.map((service) => (
                       <option key={service.id} value={service.id}>
                         {service.title} ({service.priceRange})
                       </option>
@@ -215,7 +215,7 @@ export function BookingForm({ services }: BookingFormProps) {
                   className="btn btn-primary submit-btn"
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? 'Enviando solicitud...' : 'Solicitar cita'}
+                  {isSubmitting ? "Enviando solicitud..." : "Solicitar cita"}
                 </button>
                 <p className="form-footnote">
                   ¿Necesitas ayuda inmediata? Llámanos directamente a{" "}
